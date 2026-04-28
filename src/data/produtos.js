@@ -8,6 +8,6 @@ const produtos = [
   { id: 7, nome: 'Tapete Higiênico', preco: 42, categoria: 'Higiene' },
   { id: 8, nome: 'Coleira Azul', preco: 28, categoria: 'Acessórios' },
   { id: 9, nome: 'Guia de Passeio', preco: 40, categoria: 'Acessórios' },
-];
+]
 
 export { produtos as listaProdutos }

@@ -1,8 +1,8 @@
 <script setup>
-const props = defineProps(["dados"]);
-const { nome, preco, categoria } = props.dados
-import buttonChild from './buttonChild.vue';
-defineEmits(['alterarPreco']);
+const props = defineProps(['nome', 'preco', 'categoria','image'])
+import buttonChild from './buttonChild.vue'
+import { formatarPreco } from '@/utils/ProdutosUtils'
+defineEmits(['alterarPreco'])
 </script>
 
 <template>
@@ -11,11 +11,11 @@ defineEmits(['alterarPreco']);
       {{ nome }}
     </h2>
     <span>
-      - R$
-      {{ preco }}
+      {{ formatarPreco(preco) }}
 
       ({{ categoria }})
     </span>
+    <img src="image">
     <buttonChild @clique="$emit('alterarPreco')">Corrigir Preço</buttonChild>
   </li>
 </template>

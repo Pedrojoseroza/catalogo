@@ -1,22 +1,22 @@
 <script setup>
 import { listaProdutos } from './data/produtos'
 import ProductChild from './components/ProductChild.vue'
-import { ref, watch } from 'vue';
-import buttonChild from './components/buttonChild.vue';
-import ButtonChild from './components/buttonChild.vue';
-const estaAlterando = ref(false);
-const indice = ref(-1);
-const preco = ref(0);
-const produtos = ref(listaProdutos);
+import { ref, computed } from 'vue'
+import buttonChild from './components/buttonChild.vue'
+import ButtonChild from './components/buttonChild.vue'
+const estaAlterando = ref(false)
+const indice = ref(-1)
+const valor = ref(0)
+const produtos = ref(listaProdutos)
 function salvarPreco() {
-  estaAlterando.value = false;
-  indice.value = -1;
+  produtos.value[indice.value].preco = valor.value
+  estaAlterando.value = false
 }
-
-function comecarAlterar(id, valor) {
-  estaAlterando.value = true;
-  preco.value = valor;
-  indice.value = id;
+function comecarAlterar(id) {
+  estaAlterando.value = true
+  indice.value = produtos.value.findIndex((p) => p.id === id)
+  valor.value = produtos.value[indice.value].preco
+  console.log(indice.value)
 }
 </script>
 
@@ -25,19 +25,24 @@ function comecarAlterar(id, valor) {
     <div>
       <h1>Catalógo produtos</h1>
       <ul>
-        <li v-for="produto in produtos" :key="produto.id">
-          <ProductChild :dados="produto" @alterar-preco="comecarAlterar(produto.id, produto.preco)"></ProductChild>
+        <li v-for="produto in listaProdutos" :key="produto.id">
+          <ProductChild
+            :categoria="produto.categoria"
+            :nome="produto.nome"
+            :preco="produto.preco"
+            @alterar-preco="comecarAlterar(produto.id)"
+          ></ProductChild>
         </li>
       </ul>
       <div v-show="estaAlterando">
-      <label>Preço
-        <input type="text" placeholder="Coloque o novo preço" v-model.number="preco">
-        <ButtonChild @clique="salvarPreco">Criar</ButtonChild>
-      </label>
-    </div>
+        <label
+          >Preço
+          <input type="number" placeholder="Coloque o novo preço" v-model.number="valor" />
+          <ButtonChild @clique="salvarPreco">Salvar</ButtonChild>
+        </label>
+      </div>
     </div>
   </div>
-
 </template>
 
 <style scoped></style>
