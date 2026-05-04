@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps(['nome', 'preco', 'categoria','image'])
+const props = defineProps(['nome', 'preco'])
 import buttonChild from './buttonChild.vue'
 import { formatarPreco } from '@/utils/ProdutosUtils'
 defineEmits(['alterarPreco'])
@@ -12,10 +12,8 @@ defineEmits(['alterarPreco'])
     </h2>
     <span>
       {{ formatarPreco(preco) }}
+</span>
 
-      ({{ categoria }})
-    </span>
-    <img src="image">
     <buttonChild @clique="$emit('alterarPreco')">Corrigir Preço</buttonChild>
   </li>
 </template>
@@ -27,7 +25,10 @@ li {
   justify-content: space-between;
 }
 h2 {
-  font-size: 1rem;
-  font-weight: normal;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+li span {
+  margin: 0 10px;
 }
 </style>

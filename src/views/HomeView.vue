@@ -1,4 +1,5 @@
 <script setup>
+import router from '@/router';
 import { RouterLink } from 'vue-router';
 </script>
 
@@ -11,11 +12,21 @@ import { RouterLink } from 'vue-router';
         </router-link>
       </li>
       <li>
-        <router-link  to="/Alimentos">Alimentos</router-link>
+        <router-link  to="/alimentos">Alimentos</router-link>
       </li>
       <li>
-        <router-link to="">
+        <router-link to="/higiene">
           Higiene
+        </router-link>
+      </li>
+      <li>
+        <router-link to="/brinquedos">
+          Brinquedos
+        </router-link>
+      </li>
+      <li>
+        <router-link to="/acessorios">
+          Acessórios
         </router-link>
       </li>
     </ul>
@@ -23,5 +34,11 @@ import { RouterLink } from 'vue-router';
 </template>
 
 <style scoped>
-
+ul {
+  display: flex;
+  gap: 10px;
+}
+ul li a:hover {
+  color: red;
+}
 </style>
