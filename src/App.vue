@@ -18,9 +18,16 @@
 //   valor.value = produtos.value[indice.value].preco
 //   console.log(indice.value)
 // }
+import AppHeader from './components/AppHeader.vue'
 </script>
 
 <template>
+  <header>
+    <AppHeader />
+  </header>
+  <main>
+    <RouterView></RouterView>
+  </main>
   <!-- <div class="container">
     <div>
       <h1>Catalógo produtos</h1>
@@ -43,7 +50,6 @@
       </div>
     </div>
   </div> -->
-  <RouterView></RouterView>
 </template>
 
 <style scoped></style>

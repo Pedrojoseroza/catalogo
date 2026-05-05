@@ -1,36 +1,36 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory } from 'vue-router'
 
-import HomeView from "@/views/HomeView.vue";
-import AlimentosView from "@/views/AlimentosView.vue";
-import HigieneView from "@/views/HigieneView.vue";
-import BrinquedosView from "@/views/BrinquedosView.vue";
-import AcessoriosView from "@/views/AcessoriosView.vue";
+import HomeView from '@/views/HomeView.vue'
+import AlimentosView from '@/views/AlimentosView.vue'
+import HigieneView from '@/views/HigieneView.vue'
+import BrinquedosView from '@/views/BrinquedosView.vue'
+import AcessoriosView from '@/views/AcessoriosView.vue'
 const routes = [
   {
-    path: "/",
-    component: HomeView
+    path: '/',
+    component: HomeView,
   },
   {
     path: '/alimentos',
-    component: AlimentosView
+    component: AlimentosView,
   },
   {
     path: '/higiene',
-    component: HigieneView
+    component: HigieneView,
   },
   {
     path: '/brinquedos',
-    component: BrinquedosView
+    component: BrinquedosView,
   },
   {
     path: '/acessorios',
-    component: AcessoriosView
-  }
+    component: AcessoriosView,
+  },
 ]
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
 })
 
-export default router;
+export default router

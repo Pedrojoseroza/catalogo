@@ -1,28 +1,23 @@
 <script setup>
 import { ref } from 'vue'
 import { listaProdutos } from '@/data/produtos'
-import ProductChild from '@/components/ProductChild.vue'
-const produtos = ref(listaProdutos);
+import ProductCard from '@/components/produtos/ProductCard.vue'
+const produtos = ref(listaProdutos)
 
-const produtosFiltrados = produtos.value.filter((p) => p.categoria == 'Acessórios');
-
+const produtosFiltrados = produtos.value.filter((p) => p.categoria == 'Acessórios')
 </script>
 
 <template>
   <div class="container">
     <div>
-
-      <h1>
-        Acessórios
-      </h1>
+      <h1>Acessórios</h1>
       <div class="produtos">
         <ul>
-          <ProductChild
-            v-for="produto in produtosFiltrados" :key="produto.id"
-            :nome="produto.nome"
-            :preco="produto.preco.toFixed(2)"
-            :categoria="produto.categoria"
-          ></ProductChild>
+          <ProductCard v-for="produto in produtosFiltrados"
+          :nome="produto.nome"
+          :preco="produto.preco"
+          :id="produto.id"
+          :imagem="produto.imagem"/>
         </ul>
       </div>
     </div>
@@ -32,5 +27,12 @@ const produtosFiltrados = produtos.value.filter((p) => p.categoria == 'Acessóri
 <style scoped>
 h1 {
   text-align: center;
+}
+ul {
+  display: grid;
+  grid-template-columns: 2fr 2fr 2fr;
+}
+ul li {
+  margin: 0 10px;
 }
 </style>

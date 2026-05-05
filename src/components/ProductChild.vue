@@ -12,7 +12,7 @@ defineEmits(['alterarPreco'])
     </h2>
     <span>
       {{ formatarPreco(preco) }}
-</span>
+    </span>
 
     <buttonChild @clique="$emit('alterarPreco')">Corrigir Preço</buttonChild>
   </li>

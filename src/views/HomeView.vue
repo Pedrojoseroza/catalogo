@@ -1,36 +1,9 @@
-<script setup>
-import router from '@/router';
-import { RouterLink } from 'vue-router';
-</script>
+<script setup></script>
 
 <template>
-  <header>
-    <ul>
-      <li>
-        <router-link to="/">
-          Home
-        </router-link>
-      </li>
-      <li>
-        <router-link  to="/alimentos">Alimentos</router-link>
-      </li>
-      <li>
-        <router-link to="/higiene">
-          Higiene
-        </router-link>
-      </li>
-      <li>
-        <router-link to="/brinquedos">
-          Brinquedos
-        </router-link>
-      </li>
-      <li>
-        <router-link to="/acessorios">
-          Acessórios
-        </router-link>
-      </li>
-    </ul>
-  </header>
+  <div class="container">
+    <h1>Seja bem-vindo ao nosso catalogo de produtos do Pet Shop!!!</h1>
+  </div>
 </template>
 
 <style scoped>
