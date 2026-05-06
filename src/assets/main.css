@@ -1,9 +1,14 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap');
 .container {
   min-height: 100vh;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+*{
+  font-family: 'Cause';
 }
 a {
   text-decoration: none;

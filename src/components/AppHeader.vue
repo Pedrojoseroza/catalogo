@@ -33,7 +33,7 @@ header {
   width: 100%;
   background-color: #f8f8f8;
   z-index: 100;
-  padding: 16px;
+  padding: 10px;
   border-bottom: 1px solid #ddd;
   box-sizing: border-box;
 }
@@ -47,7 +47,7 @@ nav ul li {
   padding: 10px;
 }
 ul li:hover {
-  transform: 2s, background-color;
-  background-color: rgb(41, 131, 41);
+
+  background-color: rgb(69, 199, 69);
 }
 </style>
