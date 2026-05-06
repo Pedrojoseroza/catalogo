@@ -1,9 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import buttonChild from '../buttonChild.vue'
 import { formatarPreco } from '@/utils/ProdutosUtils'
 import ButtonChild from '../buttonChild.vue'
-defineProps(['id', 'nome', 'preco', 'imagem'])
+import ProductDialog from './ProductDialog.vue'
+defineProps(['id', 'nome', 'preco', 'imagem']);
+const mostrarEditar = ref(false);
 </script>
 
 <template>
@@ -18,8 +19,11 @@ defineProps(['id', 'nome', 'preco', 'imagem'])
       <img :src="'/public/images/' + imagem" alt="imagem_produto" class="produto-imagem" />
     </div>
     <div class="botao">
-      <ButtonChild @click="$emit('clique')">Editar</ButtonChild>
+      <ButtonChild @click="mostrarEditar = true">Editar</ButtonChild>
     </div>
+  </div>
+  <div v-show="mostrarEditar">
+    <ProductDialog :nome="nome" :preco="preco" :id="id" @fechar-janela="mostrarEditar = false" />
   </div>
 </template>
 

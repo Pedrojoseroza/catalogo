@@ -1,10 +1,11 @@
 <script setup>
 import { ref } from 'vue';
-import buttonChild from '../buttonChild.vue';
 import { formatarPreco } from '@/utils/ProdutosUtils';
 import ButtonChild from '../buttonChild.vue';
-defineProps(['nome', 'id', 'preco', 'categoria']);
+defineProps(['nome', 'id', 'preco']);
+defineEmits(['fecharJanela']);
 const novoPreco = ref(0);
+import { atualizaPreco } from '@/utils/ProdutosUtils';
 </script>
 
 <template>
@@ -14,20 +15,41 @@ const novoPreco = ref(0);
       <p>
         {{ formatarPreco(preco) }}
       </p>
-      <p>
-        Categoria: {{ categoria }}
-      </p>
+      
       <input type="number" v-model.number="novoPreco">
-      <ButtonChild>
-        Corrigir Preço
-      </ButtonChild>
+      <br>
+      <div>
       <ButtonChild>
         Cancelar
       </ButtonChild>
+
+      <ButtonChild @click="$emit('fecharJanela'), atualizaPreco(id, novoPreco)">
+        Corrigir Preço
+      </ButtonChild>
+      </div>
+
     </div>
   </div>
 </template>
 
 <style scoped>
-
+.overlay {
+  display: flex;
+  position:fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+}
+.overlay .produto-dialog {
+  background-color: gainsboro;
+  padding: 10px 30px;
+}
+.overlay .produto-dialog input {
+  margin: 10px 20px;
+}
+.overlay .produto-dialog div {
+  display: flex;
+  justify-content: space-between;
+}
 </style>

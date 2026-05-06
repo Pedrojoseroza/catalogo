@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { listaProdutos } from '@/data/produtos'
 import ProductCard from '@/components/produtos/ProductCard.vue'
-const produtos = ref(listaProdutos)
-
-const produtosFiltrados = produtos.value.filter((p) => p.categoria == 'Brinquedos')
+const produtosFiltrados = computed(()=>{
+  return listaProdutos.value.filter(e=>e.categoria == "Brinquedos")
+}
+)
 </script>
 
 <template>
