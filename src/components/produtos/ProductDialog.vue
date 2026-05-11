@@ -6,6 +6,7 @@ defineProps(['nome', 'id', 'preco']);
 defineEmits(['fecharJanela']);
 const novoPreco = ref(0);
 import { atualizaPreco } from '@/utils/ProdutosUtils';
+
 </script>
 
 <template>
@@ -13,13 +14,13 @@ import { atualizaPreco } from '@/utils/ProdutosUtils';
     <div class="produto-dialog">
       <h2>Nome: {{ nome }}</h2>
       <p>
-        {{ formatarPreco(preco) }}
+        Preço antigo: {{ formatarPreco(preco) }}
       </p>
-      
+
       <input type="number" v-model.number="novoPreco">
       <br>
       <div>
-      <ButtonChild>
+      <ButtonChild @click="$emit('fecharJanela')">
         Cancelar
       </ButtonChild>
 

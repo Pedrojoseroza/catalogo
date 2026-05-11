@@ -16,7 +16,7 @@ const mostrarEditar = ref(false);
       <p>Preço: {{ formatarPreco(preco) }}</p>
     </div>
     <div>
-      <img :src="'/public/images/' + imagem" alt="imagem_produto" class="produto-imagem" />
+      <img :src="'/images/' + imagem" alt="imagem_produto" class="produto-imagem" />
     </div>
     <div class="botao">
       <ButtonChild @click="mostrarEditar = true">Editar</ButtonChild>
